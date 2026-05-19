@@ -1,0 +1,7 @@
+{% import "macros.twig" as macros %}
+
+<li class="list-group-item">
+    {{ macros.btn(item.title, item.url, true, 'primary') }}
+    {{ macros.btn('Картинка', item.image_url, false) }}
+    {{ macros.btn('Описание', item.info_url, false) }}
+</li>

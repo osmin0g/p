@@ -1,0 +1,37 @@
+{% extends "__layout.twig" %}
+
+{% block content %}
+    <h1>Добавление автора</h1>
+    <hr>
+
+    {% if message %}
+    <div class="alert alert-success">
+        {{ message }}
+        <a href="/">вернуться на главную</a>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form action="" enctype="multipart/form-data" method="POST" class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Имя автора</label>
+            <input type="text" class="form-control" name="name" required>
+            <div class="form-text">Например: Тургенев, Толстой, Достоевский</div>
+        </div>
+        
+        <div class="col-12">
+            <label class="form-label">Фото автора</label>
+            <input class="form-control" type="file" name="image">
+        </div>
+        
+        <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary">Добавить автора</button>
+            <a href="/" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+{% endblock %}

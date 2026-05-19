@@ -1,0 +1,25 @@
+{% extends "__layout.twig" %}
+{% import "macros.twig" as macros %}
+
+{% block content %}
+    <div class="row">
+        {% for object in books %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="{{ object.image }}" class="card-img-top" alt="{{ object.title }}" style="height: 300px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ object.title }}</h5>
+                        <p class="card-text">{{ object.description }}</p>
+                        <div class="d-flex gap-2 flex-column">
+                            {{ macros.btn(object.title, "/book/" ~ object.id, true, "primary") }}
+                            <div class="d-flex gap-2">
+                                {{ macros.btn("Картинка", "/book/" ~ object.id ~ "?show=image", false) }}
+                                {{ macros.btn("Описание", "/book/" ~ object.id ~ "?show=info", false) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

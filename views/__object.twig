@@ -1,0 +1,34 @@
+{% extends "__layout.twig" %}
+{% import 'macros.twig' as macros %}
+
+{% block content %}
+    <div class="alert alert-info">
+        <strong>{{ title }}</strong>
+        {% if author %}
+            <span class="badge bg-secondary ms-2">{{ author }}</span>
+        {% endif %}
+    </div>
+
+    <ul class="nav nav-pills" style="margin-bottom: 15px">
+        <li class="nav-item">
+            {{ macros.btn("Картинка", "/book/" ~ params.id ~ "?show=image", show_mode == 'image', 'primary') }}
+        </li>
+        <li class="nav-item">
+            {{ macros.btn("Описание", "/book/" ~ params.id ~ "?show=info", show_mode == 'info', 'primary') }}
+        </li>
+    </ul>
+
+    {% if show_mode == 'image' %}
+        <div class="text-center">
+            <img src="{{ image }}" alt="{{ title }}" style="width: 100%; max-width: 500px; border-radius: 10px;">
+        </div>
+    {% elseif show_mode == 'info' %}
+        <div class="card">
+            <div class="card-body">
+                <p class="card-text">
+                    {{ description }}
+                </p>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

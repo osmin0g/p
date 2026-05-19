@@ -1,0 +1,57 @@
+{% extends "__layout.twig" %}
+
+{% block content %}
+    <h1>Редактирование книги</h1>
+    <hr>
+
+    {% if message %}
+    <div class="alert alert-success">
+        {{ message }}
+        <a href="/book/{{ id }}">перейти к книге</a>
+    </div>
+    {% endif %}
+
+    <form action="" enctype="multipart/form-data" method="POST" class="row g-3">
+        <div class="col-sm-4">
+            <label class="form-label">Название</label>
+            <input type="text" class="form-control" name="title" value="{{ book.title }}" required>
+        </div>
+        <div class="col-sm-4">
+            <label class="form-label">Краткое описание</label>
+            <input type="text" class="form-control" name="description" value="{{ book.description }}" required>
+        </div>
+        <div class="col-sm-4">
+            <label class="form-label">Автор</label>
+            <select class="form-select" name="author_id" required>
+                <option value="">Выберите автора</option>
+                {% for author in authors %}
+                    <option value="{{ author.id }}" {% if book.author == author.id %}selected{% endif %}>
+                        {{ author.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="col-12">
+            <label class="form-label">Текущая картинка</label>
+            {% if book.image %}
+                <div class="mb-2">
+                    <img src="{{ book.image }}" alt="{{ book.title }}" style="max-height: 150px; border-radius: 5px;">
+                </div>
+                <input type="hidden" name="current_image" value="{{ book.image }}">
+            {% endif %}
+            <label class="form-label">Заменить картинку</label>
+            <input class="form-control" type="file" name="image">
+        </div>
+        
+        <div class="col-12">
+            <label class="form-label">Полное описание</label>
+            <textarea name="info" required placeholder="Полное описание..." class="form-control" rows="5">{{ book.info }}</textarea>
+        </div>
+        
+        <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+            <a href="/book/{{ book.id }}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+{% endblock %}

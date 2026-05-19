@@ -1,0 +1,48 @@
+{% extends "__layout.twig" %}
+
+{% block content %}
+    <h1>Добавление книги</h1>
+    <hr>
+
+    {% if message %}
+    <div class="alert alert-success">
+        {{ message }}
+        <a href="/book/{{ id }}">перейти к новой книге</a>
+    </div>
+    {% endif %}
+
+    <form action="" enctype="multipart/form-data" method="POST" class="row g-3">
+        <div class="col-sm-4">
+            <label class="form-label">Название</label>
+            <input type="text" class="form-control" name="title" required>
+        </div>
+        <div class="col-sm-4">
+            <label class="form-label">Краткое описание</label>
+            <input type="text" class="form-control" name="description" required>
+        </div>
+        <div class="col-sm-4">
+            <label class="form-label">Автор</label>
+            <select class="form-select" name="author_id" required>
+                <option value="">Выберите автора</option>
+                {% for author in authors %}
+                    <option value="{{ author.id }}">{{ author.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="col-12">
+            <label class="form-label">Картинка</label>
+            <input class="form-control" type="file" name="image">
+        </div>
+        
+        <div class="col-12">
+            <label class="form-label">Полное описание</label>
+            <textarea name="info" required placeholder="Полное описание..." class="form-control" rows="5"></textarea>
+        </div>
+        
+        <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary">Добавить</button>
+        </div>
+    </form>
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% macro btn(text, url, is_active = false, style = null) %}
+    {% set btn_class = 'btn-link' %}
+    
+    {% if is_active %}
+        {% if style is not null %}
+            {% set btn_class = 'btn-' ~ style %}
+        {% else %}
+            {% set btn_class = 'btn-primary' %}
+        {% endif %}
+    {% endif %}
+    
+    <a href="{{ url }}" class="btn {{ btn_class }}">{{ text }}</a>
+{% endmacro %}

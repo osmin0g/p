@@ -1,0 +1,75 @@
+{% extends "__layout.twig" %}
+
+{% block content %}
+    <h1>Поиск книг</h1>
+
+    <form action="" method="GET" class="mt-4">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label for="author" class="form-label">Автор</label>
+                <select name="author" id="author" class="form-select">
+                    <option value="Все" {% if search_author_id == 'Все' or search_author_id == '' %}selected{% endif %}>Все</option>
+                    {% for author in authors %}
+                        <option value="{{ author.id }}" {% if search_author_id == author.id %}selected{% endif %}>
+                            {{ author.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-md-4">
+                <label for="title" class="form-label">Название</label>
+                <input type="text" name="title" id="title" class="form-control" value="{{ search_title }}">
+            </div>
+            
+            <div class="col-md-4">
+                <label for="description" class="form-label">Описание</label>
+                <input type="text" name="description" id="description" class="form-control" value="{{ search_description }}">
+            </div>
+            
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Найти</button>
+                <a href="/search" class="btn btn-secondary">Сброс</a>
+            </div>
+        </div>
+    </form>
+
+    <hr>
+    <h3>Результаты ({{ results|length }})</h3>
+    
+    {% if results|length > 0 %}
+        <div class="row mt-3">
+            {% for book in results %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 position-relative">
+                        <div class="position-absolute" style="right: 4px; top: 4px; z-index: 10;">
+                            <div class="d-flex gap-1">
+                                <form action="/book/{{ book.id }}/edit" method="GET" class="d-inline">
+                                    <button type="submit" class="btn btn-warning btn-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </form>
+                                <form action="/book/{{ book.id }}/delete" method="POST" onsubmit="return confirm('Удалить книгу?')">
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        <img src="{{ book.image }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5>{{ book.title }}</h5>
+                            <span class="badge bg-secondary">{{ book.author_name }}</span>
+                            <p class="mt-2 small" style="height: 40px; overflow: hidden;">
+                                {{ book.info|slice(0, 90) }}{% if book.info|length > 90 %}...{% endif %}
+                            </p>
+                            <a href="/book/{{ book.id }}" class="btn btn-primary btn-sm">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">Ничего не найдено</div>
+    {% endif %}
+{% endblock %}
