@@ -15,6 +15,7 @@ require_once "../controllers/BookUpdateController.php";
 require_once "../controllers/LoginController.php";
 require_once "../controllers/LogoutController.php";
 require_once "../middlewares/LoginRequiredMiddleware.php";
+require_once "../middlewares/HistoryMiddleware.php";
 
 $loader = new \Twig\Loader\FilesystemLoader('../views');
 $twig = new \Twig\Environment($loader, [
@@ -32,18 +33,18 @@ $router->add("/login", LoginController::class);
 $router->add("/logout", LogoutController::class);
 
 $router->add("/", MainController::class)
-    ->middleware(new LoginRequiredMiddleware());
+    ->middleware(new LoginRequiredMiddleware())->middleware(new HistoryMiddleware());
 $router->add("/book/(?P<id>\d+)", ObjectController::class)
-    ->middleware(new LoginRequiredMiddleware());
+    ->middleware(new LoginRequiredMiddleware())->middleware(new HistoryMiddleware());
 $router->add("/search", SearchController::class)
-    ->middleware(new LoginRequiredMiddleware());
+    ->middleware(new LoginRequiredMiddleware())->middleware(new HistoryMiddleware());
 $router->add("/book/create", BookCreateController::class)
-    ->middleware(new LoginRequiredMiddleware());
+    ->middleware(new LoginRequiredMiddleware())->middleware(new HistoryMiddleware());
 $router->add("/book/(?P<id>\d+)/delete", BookDeleteController::class)
-    ->middleware(new LoginRequiredMiddleware());
+    ->middleware(new LoginRequiredMiddleware())->middleware(new HistoryMiddleware());
 $router->add("/author/create", AuthorCreateController::class)
-    ->middleware(new LoginRequiredMiddleware());
+    ->middleware(new LoginRequiredMiddleware())->middleware(new HistoryMiddleware());
 $router->add("/book/(?P<id>\d+)/edit", BookUpdateController::class)
-    ->middleware(new LoginRequiredMiddleware());
+    ->middleware(new LoginRequiredMiddleware())->middleware(new HistoryMiddleware());
 
 $router->get_or_default(Controller404::class);

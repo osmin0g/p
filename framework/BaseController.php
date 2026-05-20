@@ -26,8 +26,6 @@ abstract class BaseController {
             session_start();
         }
 
-        $this->saveToHistory();
-
         $method = $_SERVER['REQUEST_METHOD'];
         $context = $this->getContext(); 
         if ($method == 'GET') { 
@@ -39,27 +37,6 @@ abstract class BaseController {
 
     public function get(array $context) {} 
     public function post(array $context) {}
-
-    protected function saveToHistory() {
-        $currentUrl = $_SERVER['REQUEST_URI'];
-        
-        if (strpos($currentUrl, '/set-welcome') !== false) {
-            return;
-        }
-        
-        if (!isset($_SESSION['history'])) {
-            $_SESSION['history'] = [];
-        }
-        
-        $lastItem = !empty($_SESSION['history']) ? end($_SESSION['history']) : null;
-        if (!$lastItem || $lastItem != $currentUrl) {
-            $_SESSION['history'][] = $currentUrl;
-        }
-        
-        if (count($_SESSION['history']) > 10) {
-            $_SESSION['history'] = array_slice($_SESSION['history'], -10);
-        }
-    }
 
     protected function getPageTitle() {
         return $this->title ?? 'Страница';
